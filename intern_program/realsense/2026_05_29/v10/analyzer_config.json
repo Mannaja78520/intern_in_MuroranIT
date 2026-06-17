@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "params": {
+    "H1_low": 0,   "H1_high": 14,
+    "H2_low": 158, "H2_high": 180,
+    "S_min": 50,   "S_max": 255,
+    "V_min": 30,   "V_max": 255,
+    "L_min": 0,    "L_max": 255,
+    "A_min": 140,  "A_max": 255,
+    "B_min": 90,   "B_max": 170,
+    "IR_thresh": 100,
+    "YOLO_Conf": 30, "YOLO_Box_Scale": 100, "YOLO_Box_Pad": 0,
+    "Min_area": 20
+  },
+  "flags": {
+    "use_yolo": true
+  },
+  "strings": {
+    "rgb_detect_mode": "Color (HSV hue)",
+    "ir_cmap": "Gray", "kernel_shape": "Ellipse",
+    "rgb_mask_color": "#00ffff", "ir_mask_color": "#ffff00",
+    "yolo_mask_color": "#ff00ff",
+    "combine_a": "none", "combine_b": "none", "combine_op": "none",
+    "combine_c1": "red", "combine_c2": "green"
+  },
+  "rgb_pipeline": [], "ir_pipeline": [],
+  "rgb_pre_pipeline": [], "ir_pre_pipeline": [],
+  "user_pipelines": [],
+  "cable_lab_aug": {
+    "enabled": true,
+    "L_min": 0,    "L_max": 255,
+    "A_min": 140,  "A_max": 255,
+    "B_min": 90,   "B_max": 170,
+    "dark_L_min": 5,    "dark_L_max": 110,
+    "dark_A_min": 135,  "dark_A_max": 255,
+    "dark_B_min": 85,   "dark_B_max": 175,
+    "hisat_L_min": 0,   "hisat_L_max": 255,
+    "hisat_A_min": 150, "hisat_A_max": 255,
+    "hisat_B_min": 80,  "hisat_B_max": 180,
+    "vr_A_min": 145
+  },
+  "wrap_state": {
+    "default_video": "20260427_152214",
+    "default_zoom": 4.0,
+    "state_machine": {
+      "approach_red_area_max": 1500,
+      "approach_motion_max_frac": 0.04,
+      "wrap_active_motion_min_frac": 0.05,
+      "wrap_success_n": 2,
+      "settle_min_frames": 20,
+      "carry_motion_max_frac": 0.04,
+      "unwrap_wrap_drop_required": 1,
+      "median_n": 11
+    },
+    "side_axis_projection": {
+      "enabled": true,
+      "above_band_px": 80,
+      "below_band_px": 40,
+      "strip_h_px": 110
+    },
+    "skeleton_pitch": {
+      "enabled": true,
+      "min_centre_separation_px": 6
+    }
+  },
+  "ir_integration": {
+    "enabled": true,
+    "cable_max_value": 105,
+    "cable_min_value": 30,
+    "comment": "From V10 IR probe on 20260427_152214 frame 900: cable mask pixels have IR median 74 vs background mean 110. So cable lives roughly in IR range [30..105]. Used to confirm the red mask and reject background red."
+  },
+  "camera_orientation": {
+    "bar_orientation": "horizontal",
+    "auto_horizontal_bias": 1.6,
+    "comment": "auto | horizontal | vertical. horizontal = standard realsense front view (bar left-right). vertical = side-only view (bar top-bottom). All current RealSense clips have a horizontal bar so default is 'horizontal'. In 'auto' mode the vertical score must beat the horizontal score by `auto_horizontal_bias` times to be picked — without that bias, random tripod-leg lines in the scene look 'more vertical' than the real bar and the analysis falls apart."
+  },
+  "compute": {
+    "use_gpu": "auto",
+    "yolo_device": "auto",
+    "io_thread": true,
+    "comment": "use_gpu=auto picks cuda if torch.cuda.is_available, else cpu. io_thread runs the next frame's decode in parallel with the previous frame's processing."
+  },
+  "cable_reconnect": {
+    "enabled": true,
+    "min_above_below_px_per_x": 1,
+    "comment": "At every X column where cable is visible BOTH above and below the bar, draw a 1-px-wide synthetic vertical line through the bar so the wrap topology closes. Fixes the 'cable disappears behind the bar' problem so the skeleton + topology-holes counter can see the full wrap."
+  }
+}

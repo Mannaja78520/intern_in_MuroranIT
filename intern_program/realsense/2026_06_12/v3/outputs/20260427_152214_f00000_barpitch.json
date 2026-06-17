@@ -1,0 +1,44 @@
+{
+  "recording": "20260427_152214",
+  "frame": 0,
+  "bar_length_mm": 185.0,
+  "points": {
+    "L": [
+      318,
+      191
+    ],
+    "M": [
+      348,
+      179
+    ],
+    "R": [
+      378,
+      167
+    ]
+  },
+  "cable_points": [],
+  "bar_geometry": {
+    "px_len": 64.62197768561404,
+    "in_plane_deg": -21.80140948635181,
+    "mm_per_px": 2.86280313022955,
+    "Z_fronto_mm": 1760.623925091173,
+    "has_tilt": true,
+    "m_frac": 0.5,
+    "m_img_frac": 0.5,
+    "M_mm": 92.5,
+    "LM_px": 32.31098884280702,
+    "MR_px": 32.31098884280702,
+    "mm_per_px_before": 2.86280313022955,
+    "mm_per_px_after": 2.86280313022955,
+    "Z_L_mm": 1760.623925091173,
+    "Z_R_mm": 1760.623925091173,
+    "Z_mid_mm": 1760.623925091173,
+    "len3d_mm": 185.0,
+    "out_of_plane_deg": 0.0,
+    "nearer": "even"
+  },
+  "cable_marks": [],
+  "pitch_mm": [],
+  "pitch_mean_mm": null,
+  "pitch_linear_mm": []
+}

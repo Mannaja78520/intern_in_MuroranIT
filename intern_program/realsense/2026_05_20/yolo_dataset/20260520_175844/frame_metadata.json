@@ -1,0 +1,2027 @@
+[
+    {
+        "frame_index": 1,
+        "timestamp": "2026-05-20T17:58:44.737406",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.34,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.932744979858398
+            ]
+        }
+    },
+    {
+        "frame_index": 2,
+        "timestamp": "2026-05-20T17:58:44.749678",
+        "distance_meters": 1.044,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 3,
+        "timestamp": "2026-05-20T17:58:44.781267",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 4,
+        "timestamp": "2026-05-20T17:58:44.815723",
+        "distance_meters": 1.044,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.4,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.080678939819336,
+                -4.932744979858398
+            ]
+        }
+    },
+    {
+        "frame_index": 5,
+        "timestamp": "2026-05-20T17:58:44.850058",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 6,
+        "timestamp": "2026-05-20T17:58:44.882820",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 7,
+        "timestamp": "2026-05-20T17:58:44.916997",
+        "distance_meters": 1.055,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 8,
+        "timestamp": "2026-05-20T17:58:44.949406",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 9,
+        "timestamp": "2026-05-20T17:58:44.982938",
+        "distance_meters": 1.055,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 10,
+        "timestamp": "2026-05-20T17:58:45.016044",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 11,
+        "timestamp": "2026-05-20T17:58:45.049634",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 12,
+        "timestamp": "2026-05-20T17:58:45.082963",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.12,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 13,
+        "timestamp": "2026-05-20T17:58:45.115996",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 14,
+        "timestamp": "2026-05-20T17:58:45.149562",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 15,
+        "timestamp": "2026-05-20T17:58:45.183724",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 16,
+        "timestamp": "2026-05-20T17:58:45.217282",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 17,
+        "timestamp": "2026-05-20T17:58:45.250479",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 18,
+        "timestamp": "2026-05-20T17:58:45.283470",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 19,
+        "timestamp": "2026-05-20T17:58:45.316475",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 20,
+        "timestamp": "2026-05-20T17:58:45.349704",
+        "distance_meters": 1.055,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 21,
+        "timestamp": "2026-05-20T17:58:45.382901",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 22,
+        "timestamp": "2026-05-20T17:58:45.416463",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 23,
+        "timestamp": "2026-05-20T17:58:45.449984",
+        "distance_meters": 1.052,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 24,
+        "timestamp": "2026-05-20T17:58:45.483146",
+        "distance_meters": 1.044,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 25,
+        "timestamp": "2026-05-20T17:58:45.516545",
+        "distance_meters": 1.055,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.07,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.139519691467285,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 26,
+        "timestamp": "2026-05-20T17:58:45.549763",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 27,
+        "timestamp": "2026-05-20T17:58:45.582968",
+        "distance_meters": 1.055,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 28,
+        "timestamp": "2026-05-20T17:58:45.616039",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 29,
+        "timestamp": "2026-05-20T17:58:45.649606",
+        "distance_meters": 1.034,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 30,
+        "timestamp": "2026-05-20T17:58:45.683322",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 31,
+        "timestamp": "2026-05-20T17:58:45.716568",
+        "distance_meters": 1.055,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 0.89,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.14709974825382233,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 32,
+        "timestamp": "2026-05-20T17:58:45.749696",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 33,
+        "timestamp": "2026-05-20T17:58:45.783296",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 34,
+        "timestamp": "2026-05-20T17:58:45.816637",
+        "distance_meters": 1.055,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 35,
+        "timestamp": "2026-05-20T17:58:45.849715",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 36,
+        "timestamp": "2026-05-20T17:58:45.882973",
+        "distance_meters": 1.058,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 37,
+        "timestamp": "2026-05-20T17:58:45.916707",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 38,
+        "timestamp": "2026-05-20T17:58:45.950002",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 39,
+        "timestamp": "2026-05-20T17:58:45.983346",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 40,
+        "timestamp": "2026-05-20T17:58:46.016747",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 41,
+        "timestamp": "2026-05-20T17:58:46.050417",
+        "distance_meters": 1.055,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.12,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 42,
+        "timestamp": "2026-05-20T17:58:46.083040",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 43,
+        "timestamp": "2026-05-20T17:58:46.116555",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 44,
+        "timestamp": "2026-05-20T17:58:46.149999",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 45,
+        "timestamp": "2026-05-20T17:58:46.184015",
+        "distance_meters": 1.044,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 46,
+        "timestamp": "2026-05-20T17:58:46.217463",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 47,
+        "timestamp": "2026-05-20T17:58:46.249835",
+        "distance_meters": 1.048,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 48,
+        "timestamp": "2026-05-20T17:58:46.283462",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 49,
+        "timestamp": "2026-05-20T17:58:46.317118",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 50,
+        "timestamp": "2026-05-20T17:58:46.350498",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.34,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.932744979858398
+            ]
+        }
+    },
+    {
+        "frame_index": 51,
+        "timestamp": "2026-05-20T17:58:46.383721",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 52,
+        "timestamp": "2026-05-20T17:58:46.417713",
+        "distance_meters": 1.048,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 53,
+        "timestamp": "2026-05-20T17:58:46.450774",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 54,
+        "timestamp": "2026-05-20T17:58:46.484197",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 55,
+        "timestamp": "2026-05-20T17:58:46.518333",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 56,
+        "timestamp": "2026-05-20T17:58:46.551109",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 57,
+        "timestamp": "2026-05-20T17:58:46.584430",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 58,
+        "timestamp": "2026-05-20T17:58:46.617311",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 59,
+        "timestamp": "2026-05-20T17:58:46.650958",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 60,
+        "timestamp": "2026-05-20T17:58:46.684377",
+        "distance_meters": 1.04,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 61,
+        "timestamp": "2026-05-20T17:58:46.717019",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 62,
+        "timestamp": "2026-05-20T17:58:46.750690",
+        "distance_meters": 1.043,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 63,
+        "timestamp": "2026-05-20T17:58:46.783479",
+        "distance_meters": 1.056,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 64,
+        "timestamp": "2026-05-20T17:58:46.817546",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 65,
+        "timestamp": "2026-05-20T17:58:46.850391",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 66,
+        "timestamp": "2026-05-20T17:58:46.884682",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.12,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 67,
+        "timestamp": "2026-05-20T17:58:46.917971",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 68,
+        "timestamp": "2026-05-20T17:58:46.950112",
+        "distance_meters": 1.039,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 69,
+        "timestamp": "2026-05-20T17:58:46.983794",
+        "distance_meters": 1.064,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 70,
+        "timestamp": "2026-05-20T17:58:47.017714",
+        "distance_meters": 1.056,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 71,
+        "timestamp": "2026-05-20T17:58:47.050635",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 72,
+        "timestamp": "2026-05-20T17:58:47.083797",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 73,
+        "timestamp": "2026-05-20T17:58:47.118166",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.09,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.883711814880371
+            ]
+        }
+    },
+    {
+        "frame_index": 74,
+        "timestamp": "2026-05-20T17:58:47.150965",
+        "distance_meters": 1.048,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 75,
+        "timestamp": "2026-05-20T17:58:47.184021",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 76,
+        "timestamp": "2026-05-20T17:58:47.217563",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 77,
+        "timestamp": "2026-05-20T17:58:47.250800",
+        "distance_meters": 1.034,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 78,
+        "timestamp": "2026-05-20T17:58:47.284738",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 79,
+        "timestamp": "2026-05-20T17:58:47.318515",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 80,
+        "timestamp": "2026-05-20T17:58:47.350771",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 81,
+        "timestamp": "2026-05-20T17:58:47.383952",
+        "distance_meters": 1.055,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 82,
+        "timestamp": "2026-05-20T17:58:47.417691",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 83,
+        "timestamp": "2026-05-20T17:58:47.450833",
+        "distance_meters": 1.044,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 84,
+        "timestamp": "2026-05-20T17:58:47.484237",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.25,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.080678939819336,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 85,
+        "timestamp": "2026-05-20T17:58:47.517670",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.12,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 86,
+        "timestamp": "2026-05-20T17:58:47.550747",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 87,
+        "timestamp": "2026-05-20T17:58:47.583894",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 88,
+        "timestamp": "2026-05-20T17:58:47.617672",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 89,
+        "timestamp": "2026-05-20T17:58:47.650719",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 90,
+        "timestamp": "2026-05-20T17:58:47.685196",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 91,
+        "timestamp": "2026-05-20T17:58:47.718427",
+        "distance_meters": 1.056,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 92,
+        "timestamp": "2026-05-20T17:58:47.751242",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 93,
+        "timestamp": "2026-05-20T17:58:47.784002",
+        "distance_meters": 1.044,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 94,
+        "timestamp": "2026-05-20T17:58:47.817701",
+        "distance_meters": 1.058,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 95,
+        "timestamp": "2026-05-20T17:58:47.851522",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 96,
+        "timestamp": "2026-05-20T17:58:47.885395",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 97,
+        "timestamp": "2026-05-20T17:58:47.917747",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 98,
+        "timestamp": "2026-05-20T17:58:47.951428",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 99,
+        "timestamp": "2026-05-20T17:58:47.984159",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 100,
+        "timestamp": "2026-05-20T17:58:48.017715",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 101,
+        "timestamp": "2026-05-20T17:58:48.051044",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 102,
+        "timestamp": "2026-05-20T17:58:48.084719",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 103,
+        "timestamp": "2026-05-20T17:58:48.118459",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 104,
+        "timestamp": "2026-05-20T17:58:48.150968",
+        "distance_meters": 1.045,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 105,
+        "timestamp": "2026-05-20T17:58:48.184400",
+        "distance_meters": 1.057,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 106,
+        "timestamp": "2026-05-20T17:58:48.217705",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 107,
+        "timestamp": "2026-05-20T17:58:48.251030",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 108,
+        "timestamp": "2026-05-20T17:58:48.284593",
+        "distance_meters": 1.05,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 109,
+        "timestamp": "2026-05-20T17:58:48.318922",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.12,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 110,
+        "timestamp": "2026-05-20T17:58:48.351715",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 111,
+        "timestamp": "2026-05-20T17:58:48.384715",
+        "distance_meters": 1.048,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.12,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 112,
+        "timestamp": "2026-05-20T17:58:48.418398",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 113,
+        "timestamp": "2026-05-20T17:58:48.451596",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 114,
+        "timestamp": "2026-05-20T17:58:48.484695",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 115,
+        "timestamp": "2026-05-20T17:58:48.518250",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.12,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 116,
+        "timestamp": "2026-05-20T17:58:48.551691",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.12,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 117,
+        "timestamp": "2026-05-20T17:58:48.584986",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 118,
+        "timestamp": "2026-05-20T17:58:48.618602",
+        "distance_meters": 1.053,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 119,
+        "timestamp": "2026-05-20T17:58:48.651594",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 120,
+        "timestamp": "2026-05-20T17:58:48.684781",
+        "distance_meters": 1.062,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.13,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 121,
+        "timestamp": "2026-05-20T17:58:48.720305",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 122,
+        "timestamp": "2026-05-20T17:58:48.752771",
+        "distance_meters": 1.051,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 123,
+        "timestamp": "2026-05-20T17:58:48.784886",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.12,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 124,
+        "timestamp": "2026-05-20T17:58:48.817967",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 125,
+        "timestamp": "2026-05-20T17:58:48.851757",
+        "distance_meters": 1.056,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.28,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.932744979858398
+            ]
+        }
+    },
+    {
+        "frame_index": 126,
+        "timestamp": "2026-05-20T17:58:48.885755",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 127,
+        "timestamp": "2026-05-20T17:58:48.919481",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 128,
+        "timestamp": "2026-05-20T17:58:48.952231",
+        "distance_meters": 1.044,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 129,
+        "timestamp": "2026-05-20T17:58:48.985864",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 130,
+        "timestamp": "2026-05-20T17:58:49.019483",
+        "distance_meters": 1.047,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.19,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.100293159484863,
+                -4.903325080871582
+            ]
+        }
+    },
+    {
+        "frame_index": 131,
+        "timestamp": "2026-05-20T17:58:49.052715",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.12,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 132,
+        "timestamp": "2026-05-20T17:58:49.086209",
+        "distance_meters": 1.058,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.18,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 133,
+        "timestamp": "2026-05-20T17:58:49.120247",
+        "distance_meters": 1.049,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.24,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.100293159484863,
+                -4.9131317138671875
+            ]
+        }
+    },
+    {
+        "frame_index": 134,
+        "timestamp": "2026-05-20T17:58:49.153196",
+        "distance_meters": 1.046,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.13,
+            "roll_deg": -121.02,
+            "raw_accel": [
+                0.18632633984088898,
+                -8.119906425476074,
+                -4.883711814880371
+            ]
+        }
+    },
+    {
+        "frame_index": 135,
+        "timestamp": "2026-05-20T17:58:49.185039",
+        "distance_meters": 1.055,
+        "label_tag": "NORMAL",
+        "camera_pose": {
+            "pitch_deg": 1.01,
+            "roll_deg": -121.28,
+            "raw_accel": [
+                0.16671304404735565,
+                -8.119906425476074,
+                -4.932744979858398
+            ]
+        }
+    }
+]

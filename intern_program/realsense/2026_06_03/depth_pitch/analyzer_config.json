@@ -1,0 +1,92 @@
+{
+  "_about": "2-Jun depth_pitch. Same goal as 1-Jun (depth of T-hook+bar, ACTUAL bar from known length, cable, ACTUAL wrap pitch in mm) but: DEPTH now comes from Depth-Anything-V2 (monocular, dense on EVERY frame, no holes on the thin rod) anchored to metric with one RealSense still; the BAR is found with the bright-crossbar method (kept from 1-Jun); the PITCH is found with the V2 frontview method (frontview_wraps, ported). The per-recording camera roll/pitch (orientation.json) is read and shown.",
+  "depth": {
+    "_comment": "source: 'da' = Depth-Anything-V2 anchored to metric via the RealSense calibration still (disp=a/Z+b fit; dense, fills the thin rod). 'emitter' = raw RealSense depth (only on stills, thin rod = holes). da_zmax_fit_mm = ignore RealSense samples beyond this in the fit. sample_win = half-window for depth reads. colormap_lo/hi_mm = depth picture range.",
+    "source": "da",
+    "da_zmax_fit_mm": 4000,
+    "sample_win": 2,
+    "colormap_lo_mm": 500,
+    "colormap_hi_mm": 2600
+  },
+  "intrinsics": {
+    "_comment": "RealSense D435i colour 640x480 (depth aligned to colour). Back-projects depth to 3-D mm.",
+    "fx": 615.0,
+    "fy": 615.0,
+    "cx": 320.0,
+    "cy": 240.0
+  },
+  "bar": {
+    "_comment": "PHYSICAL length of the T-hook top crossbar in mm -> the mm/px scale and every 'actual' number. SET length_mm and flip length_is_placeholder to false. band_frac/bright_v_min/bright_s_max/hclose_k = the bright-crossbar finder (kept from 1-Jun). manual_endpoints = [[xL,yL],[xR,yR]] to override on oblique clips.",
+    "length_mm": 300.0,
+    "length_is_placeholder": true,
+    "band_frac": 0.45,
+    "bright_v_min": 150,
+    "bright_s_max": 70,
+    "hclose_k": 25,
+    "min_bar_px": 40,
+    "max_bar_angle_deg": 45,
+    "thickness_px": 8,
+    "manual_endpoints": null
+  },
+  "yolo": {
+    "model_path": "/home/mannaja/intern_in_MuroranIT/intern_program/models/drone_t_hook.pt",
+    "conf": 0.25,
+    "class_name": "muroranIT_t-hook"
+  },
+  "cable_color": {
+    "_comment": "Red drone-cable mask (HSV hue + LAB-a), same family as the v2 analyzer.",
+    "H1_low": 0,
+    "H1_high": 14,
+    "H2_low": 158,
+    "H2_high": 180,
+    "S_min": 50,
+    "V_min": 30,
+    "lab_a_min": 140,
+    "min_area": 20
+  },
+  "cable_over_green": {
+    "_comment": "Ported from v2: recover the red cable where it crosses the GREEN post (the crossing point hides against the tape). Close the green to fill the thin cable gap, take (filled AND NOT green) = things ON the green, keep the reddish of those. Needed so the over-the-bar crossing is detected.",
+    "enabled": true,
+    "green_hsv_lo": [
+      35,
+      40,
+      40
+    ],
+    "green_hsv_hi": [
+      90,
+      255,
+      255
+    ],
+    "fill_k": 21,
+    "H1_high": 22,
+    "H2_low": 148,
+    "S_min": 25,
+    "V_min": 25,
+    "lab_a_min": 140
+  },
+  "cable_mog": {
+    "_comment": "Colour-agnostic alternative cable detection shown alongside (MOG2). The pitch uses the COLOUR mask (V2 method); MOG is for the comparison panel.",
+    "enabled": true,
+    "history": 400,
+    "var_threshold": 28,
+    "warmup_frames": 60,
+    "min_area": 30
+  },
+  "frontview": {
+    "_comment": "V2 frontview_wraps pitch method (ported). A crossing = a column with red BOTH above and below the bar; a WRAP = an enclosed background hole hugging the bar; pitch = median spacing between consecutive wraps (or, until a loop closes, crossings) ALONG the bar, x mm/px = ACTUAL pitch (mm). above/below_band_px scaled for the full 640x480 frame (V2 ran on a 4x crop). require_enclosure_for_wrap=true (V2 default): a drape over the top is reported as placed, NOT a wrap; pitch needs >=2 crossings.",
+    "above_band_px": 55,
+    "below_band_px": 95,
+    "col_red_thr_frac": 0.12,
+    "min_crossing_run_px": 3,
+    "max_wraps": 6,
+    "require_enclosure_for_wrap": true
+  },
+  "video": {
+    "_comment": "every = process/write every Nth frame. snapshot_every = panel PNG every N processed frames. max_frames = 0 -> no cap. da_every = run DA depth on the video every N frames (0 = never; depth panels come from the still). fps for the output video.",
+    "every": 1,
+    "snapshot_every": 60,
+    "max_frames": 0,
+    "da_every": 0,
+    "fps": 30
+  }
+}

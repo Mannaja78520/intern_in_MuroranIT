@@ -1,0 +1,80 @@
+{
+  "_comment": "PROGRAM-ONLY logic for the V2 wrap analyzer. These are NOT cable-detection settings and are NOT meant for the vision-analyzer GUI (the GUI doesn't know them and would drop them on save) - that's exactly why they live here, separate from analyzer_config.json. The program loads BOTH files and merges this on top.",
+
+  "cable_mask_key": "rgb_mask",
+  "_cable_mask_key_help": "Which output of the GUI pipeline is the cable mask: 'rgb_mask' (RGB detection), 'combined' (GUI combine of RGB/IR/branches), or 'up_<branchname>' for a specific branch you build in the GUI (e.g. 'up_cable').",
+
+  "box_stabilizer": {
+    "_comment": "Anti-shake for the YOLO crop (front view). pos_ema_alpha low-pass on the box centre; size_median_n frames for the w/h median; *_deadband_px high-pass to ignore sub-threshold wobble.",
+    "pos_ema_alpha": 0.18,
+    "size_median_n": 31,
+    "pos_deadband_px": 3.0,
+    "size_deadband_px": 4.0
+  },
+  "bar_stabilizer": {
+    "_comment": "Anti-shake for the rotated skeleton (panel 3): EMA + dead-band on the detected bar centre/angle/size so the rotation doesn't wobble.",
+    "ema_alpha": 0.20,
+    "pos_deadband_px": 3.0,
+    "angle_deadband_deg": 1.0,
+    "size_deadband_px": 4.0,
+    "size_median_n": 21
+  },
+  "wrap_state": {
+    "default_video": "20260427_152214",
+    "default_zoom": 4.0,
+    "frontview": {
+      "_comment": "Non-rotated front-view wrap measurement. A wrap is counted only when it ENCLOSES the bar; the initial 2-strand drape is reported as placed=True, not 2 wraps.",
+      "enabled": true,
+      "require_enclosure_for_wrap": true,
+      "above_band_px": 70,
+      "below_band_px": 55,
+      "col_red_thr_frac": 0.12,
+      "min_crossing_run_px": 4,
+      "max_wraps": 6
+    },
+    "state_machine": {
+      "approach_red_area_max": 1500,
+      "approach_motion_max_frac": 0.04,
+      "wrap_active_motion_min_frac": 0.05,
+      "wrap_success_n": 2,
+      "settle_min_frames": 20,
+      "carry_motion_max_frac": 0.04,
+      "unwrap_wrap_drop_required": 1,
+      "median_n": 11
+    },
+    "side_axis_projection": {
+      "enabled": true,
+      "above_band_px": 60,
+      "below_band_px": 30,
+      "strip_h_px": 90
+    },
+    "skeleton_pitch": {
+      "enabled": true,
+      "min_centre_separation_px": 6
+    },
+    "skeleton_video": {
+      "_comment": "Panel-3 skeleton as its own MP4 + snapshot PNGs. snapshot_every = save a PNG every N frames while the T-hook is visible (plus every state change).",
+      "enabled": true,
+      "snapshot_every": 15
+    },
+    "panel_shots": {
+      "_comment": "Save the individual view screenshots into <name>_panels/ at the snapshot cadence.",
+      "enabled": true,
+      "views": ["raw", "front", "side", "skeleton"]
+    },
+    "smooth_skeleton": {
+      "_comment": "Smooth on-cable skeleton: found on the raw red mask then rotated with the crop; small local close, prune spurs, DIRECTIONAL collinear gap-bridging, thicken, total-area gate to kill start-up noise.",
+      "local_close_k": 3,
+      "prune_spur_iters": 4,
+      "draw_thickness": 3,
+      "min_blob_px": 60,
+      "min_cable_px": 120,
+      "max_bridge_px": 130,
+      "bridge_max_angle_deg": 26,
+      "tangent_radius_px": 16,
+      "bridge_min_comp_px": 40,
+      "min_speck_px": 80,
+      "min_total_px": 700
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-05-20T17:59:45.151542",
+  "sample_count": 10,
+  "samples_meters": [
+    1.051,
+    1.051,
+    1.044,
+    1.046,
+    1.052,
+    1.049,
+    1.049,
+    1.053,
+    1.046,
+    1.055
+  ],
+  "baseline_distance_meters": 1.05,
+  "calibration_dir": "recordings/20260520_175944/calibration"
+}

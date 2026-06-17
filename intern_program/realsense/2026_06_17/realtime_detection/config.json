@@ -1,0 +1,65 @@
+{
+  "_about": "17-Jun v5 REALTIME bar-pitch via RealSense D435i. Same YOLO-pose + cable pipeline as 12-Jun v4 but reads from the live camera instead of a recorded video file. Camera intrinsics are read from the device at startup — 'intrinsics' below is for reference only.",
+
+  "bar_length_mm": 185.0,
+  "m_pos_frac": 0.5,
+  "_m_pos_frac_help": "Physical position of the bar's middle keypoint from L (0..1). The v6-2 model's keypoint 2 is the bar centre (fraction ~0.499), so 0.5.",
+
+  "realsense": {
+    "_comment": "RealSense D435i stream settings. The camera returns its actual intrinsics at startup so these are the resolution/fps to request, not the calibration.",
+    "width": 640,
+    "height": 480,
+    "fps": 30
+  },
+
+  "marker_mode": "full",
+  "_marker_mode_help": "L/M/R marker style: 'full' (cross+circle+label), 'small' (tiny dot), 'hidden'. Press 'k' to cycle live.",
+
+  "pose": {
+    "_comment": "YOLO-pose T-hook keypoint model. 3 keypoints: 0=LEFT end, 1=RIGHT end, 2=MIDDLE. conf = box confidence threshold; kpt_conf = min per-keypoint confidence; ema_alpha = EMA on keypoints (0=max smooth, 1=instant).",
+    "model_path": "/home/mannaja/intern_in_MuroranIT/intern_program/models/thook_keypoint_v6-2.pt",
+    "conf": 0.25,
+    "kpt_conf": 0.30,
+    "ema_alpha": 0.40
+  },
+
+  "collinear": true,
+  "_collinear_help": "Force the 3 YOLO keypoints onto their PCA best-fit line before the geometry (removes across-bar jitter, guarantees the collinearity the 3-pt method needs).",
+
+  "cable": {
+    "_comment": "Cable detection via the GUI-driven analyzer pipeline (analyzer_pipeline_lib.py + analyzer_config.json). cable_mask_key picks the output to use: 'rgb_mask' / 'combined' / 'ir_mask' / 'up_<branch>'. For live D435i, 'combined' uses both Color+IR; 'rgb_mask' uses Color only.",
+    "config": "analyzer_config.json",
+    "cable_mask_key": "rgb_mask",
+    "near_band_px": 6,
+    "above_scan_px": 80,
+    "min_run_px": 4,
+    "min_gap_px": 10
+  },
+
+  "side_panel": {
+    "above_band_px": 90,
+    "below_band_px": 60,
+    "strip_h_px": 80,
+    "ruler_mm": 20
+  },
+
+  "display": {
+    "interactive_max_h": 680,
+    "interactive_max_w": 1400
+  },
+
+  "show_desc": true,
+  "_show_desc_help": "Show the HUD description text panel. Press 'i' to toggle live.",
+
+  "crop_smoother_alpha": 0.18,
+  "_crop_smoother_alpha_help": "EMA weight for the crop-box smoother (0=fully frozen, 1=instant). Lower = smoother pan but slower to follow movement. 0.18 works well for hand-holding.",
+
+  "fixed_canvas": { "w": 1280, "h": 640 },
+  "_fixed_canvas_help": "Every frame is resized to exactly this pixel size before display and save, so the window never changes size.",
+
+  "zoom": {
+    "pad_frac": 0.22,
+    "max_display_w": 450,
+    "max_display_h": 300
+  }
+}

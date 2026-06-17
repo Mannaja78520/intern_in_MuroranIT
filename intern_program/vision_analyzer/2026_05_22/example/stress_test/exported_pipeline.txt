@@ -1,0 +1,636 @@
+SETTINGS DETAIL  -  what each stage does
+
+RGB detection mode: Color (HSV hue)  (hue)
+  Hue   H1 0..10   H2 160..180
+  Sat   S 80..255      Val V 40..255
+  LAB   L 0..255  a* 150..255  b* 0..255   (lab / hsv_lab modes)
+
+RGB pipeline
+  pre-morph (conditions the image before detect):
+   1. Normalize        
+   2. Gamma            kx=5
+   3. GaussBlur        kx=5
+   4. BilateralBlur    kx=5 ky=5
+   5. Normalize        
+   6. Gamma            kx=5
+   7. HistEq           
+   8. HistEq           
+   9. MedianBlur       kx=5
+  10. Gamma            kx=5
+  11. BilateralBlur    kx=5 ky=5
+  12. CLAHE            kx=5 ky=5
+  13. Normalize        
+  14. HistEq           
+  15. GaussBlur        kx=5
+  16. CLAHE            kx=5 ky=5
+  17. Normalize        
+  18. BilateralBlur    kx=5 ky=5
+  19. GaussBlur        kx=5
+  20. GaussBlur        kx=5
+  21. HistEq           
+  22. Normalize        
+  23. MedianBlur       kx=5
+  24. HistEq           
+  25. Gamma            kx=5
+  26. CLAHE            kx=5 ky=5
+  27. HistEq           
+  28. MedianBlur       kx=5
+  29. Normalize        
+  30. GaussBlur        kx=5
+  31. Sharpen          kx=5
+  32. CLAHE            kx=5 ky=5
+  33. GaussBlur        kx=5
+  34. MedianBlur       kx=5
+  35. HistEq           
+  36. Sharpen          kx=5
+  37. MedianBlur       kx=5
+  38. CLAHE            kx=5 ky=5
+  39. CLAHE            kx=5 ky=5
+  40. Sharpen          kx=5
+  41. MedianBlur       kx=5
+  42. Gamma            kx=5
+  43. MedianBlur       kx=5
+  44. HistEq           
+  45. GaussBlur        kx=5
+  46. HistEq           
+  47. BilateralBlur    kx=5 ky=5
+  48. Gamma            kx=5
+  49. BilateralBlur    kx=5 ky=5
+  50. Normalize        
+  51. HistEq           
+  52. Sharpen          kx=5
+  53. Sharpen          kx=5
+  54. CLAHE            kx=5 ky=5
+  55. GaussBlur        kx=5
+  56. HistEq           
+  57. Gamma            kx=5
+  58. BilateralBlur    kx=5 ky=5
+  59. BilateralBlur    kx=5 ky=5
+  60. Sharpen          kx=5
+  pipeline steps (run on the binary mask):
+   1. Gradient         kx=3 ky=3
+   2. Thresh_Otsu      
+   3. Gradient         kx=3 ky=3
+   4. Erode            iter=1 kx=3 ky=3
+   5. combine OR  with mask_pre 
+   6. TopHat           kx=3 ky=3
+   7. Sharpen          kx=3
+   8. TopHat           kx=3 ky=3
+   9. MedianBlur       kx=3
+  10. combine OR  with mask_pre 
+  11. TopHat           kx=3 ky=3
+  12. GaussBlur        kx=3
+  13. BlackHat         kx=3 ky=3
+  14. FillHoles        
+  15. combine OR  with mask_pre 
+  16. Sharpen          kx=3
+  17. Gradient         kx=3 ky=3
+  18. Gradient         kx=3 ky=3
+  19. FillHoles        
+  20. combine OR  with mask_pre 
+  21. Gradient         kx=3 ky=3
+  22. Close            iter=1 kx=3 ky=3
+  23. TopHat           kx=3 ky=3
+  24. Invert           
+  25. combine OR  with mask_pre 
+  26. Invert           
+  27. TopHat           kx=3 ky=3
+  28. Sharpen          kx=3
+  29. Erode            iter=1 kx=3 ky=3
+  30. combine OR  with mask_pre 
+  31. Thresh_Otsu      
+  32. FillHoles        
+  33. Gradient         kx=3 ky=3
+  34. Invert           
+  35. combine OR  with mask_pre 
+  36. BlackHat         kx=3 ky=3
+  37. BlackHat         kx=3 ky=3
+  38. MedianBlur       kx=3
+  39. MedianBlur       kx=3
+  40. combine OR  with mask_pre 
+  41. Thresh_Otsu      
+  42. Gradient         kx=3 ky=3
+  43. TopHat           kx=3 ky=3
+  44. Open             iter=1 kx=3 ky=3
+  45. combine OR  with mask_pre 
+  46. Close            iter=1 kx=3 ky=3
+  47. BlackHat         kx=3 ky=3
+  48. Close            iter=1 kx=3 ky=3
+  49. Gradient         kx=3 ky=3
+  50. combine OR  with mask_pre 
+  51. Open             iter=1 kx=3 ky=3
+  52. FillHoles        
+  53. Erode            iter=1 kx=3 ky=3
+  54. GaussBlur        kx=3
+  55. combine OR  with mask_pre 
+  56. TopHat           kx=3 ky=3
+  57. Erode            iter=1 kx=3 ky=3
+  58. Dilate           iter=1 kx=3 ky=3
+  59. Erode            iter=1 kx=3 ky=3
+  60. combine OR  with mask_pre 
+
+IR detection: threshold t=100  (pixels brighter -> white)
+
+IR pipeline
+  pre-morph (conditions the image before detect):
+   1. Gamma            kx=5
+   2. Normalize        
+   3. Gamma            kx=5
+   4. Sharpen          kx=5
+   5. BilateralBlur    kx=5 ky=5
+   6. Normalize        
+   7. CLAHE            kx=5 ky=5
+   8. HistEq           
+   9. Sharpen          kx=5
+  10. HistEq           
+  11. BilateralBlur    kx=5 ky=5
+  12. Gamma            kx=5
+  13. MedianBlur       kx=5
+  14. MedianBlur       kx=5
+  15. MedianBlur       kx=5
+  16. Gamma            kx=5
+  17. Sharpen          kx=5
+  18. CLAHE            kx=5 ky=5
+  19. CLAHE            kx=5 ky=5
+  20. CLAHE            kx=5 ky=5
+  21. MedianBlur       kx=5
+  22. BilateralBlur    kx=5 ky=5
+  23. HistEq           
+  24. Sharpen          kx=5
+  25. GaussBlur        kx=5
+  26. MedianBlur       kx=5
+  27. Normalize        
+  28. Gamma            kx=5
+  29. CLAHE            kx=5 ky=5
+  30. Gamma            kx=5
+  31. HistEq           
+  32. BilateralBlur    kx=5 ky=5
+  33. Normalize        
+  34. MedianBlur       kx=5
+  35. MedianBlur       kx=5
+  36. MedianBlur       kx=5
+  37. MedianBlur       kx=5
+  38. Sharpen          kx=5
+  39. MedianBlur       kx=5
+  40. GaussBlur        kx=5
+  41. HistEq           
+  42. Sharpen          kx=5
+  43. Normalize        
+  44. Normalize        
+  45. GaussBlur        kx=5
+  46. BilateralBlur    kx=5 ky=5
+  47. CLAHE            kx=5 ky=5
+  48. MedianBlur       kx=5
+  49. BilateralBlur    kx=5 ky=5
+  50. Sharpen          kx=5
+  51. GaussBlur        kx=5
+  52. GaussBlur        kx=5
+  53. Sharpen          kx=5
+  54. Gamma            kx=5
+  55. GaussBlur        kx=5
+  56. Sharpen          kx=5
+  57. BilateralBlur    kx=5 ky=5
+  58. BilateralBlur    kx=5 ky=5
+  59. BilateralBlur    kx=5 ky=5
+  60. Normalize        
+  pipeline steps (run on the binary mask):
+   1. Thresh_Otsu      
+   2. TopHat           kx=3 ky=3
+   3. Gradient         kx=3 ky=3
+   4. Gradient         kx=3 ky=3
+   5. combine OR  with mask_pre 
+   6. Gradient         kx=3 ky=3
+   7. Gradient         kx=3 ky=3
+   8. TopHat           kx=3 ky=3
+   9. TopHat           kx=3 ky=3
+  10. combine OR  with mask_pre 
+  11. FillHoles        
+  12. FillHoles        
+  13. Invert           
+  14. Thresh_Otsu      
+  15. combine OR  with mask_pre 
+  16. Erode            iter=1 kx=3 ky=3
+  17. Close            iter=1 kx=3 ky=3
+  18. Close            iter=1 kx=3 ky=3
+  19. Close            iter=1 kx=3 ky=3
+  20. combine OR  with mask_pre 
+  21. Gradient         kx=3 ky=3
+  22. MedianBlur       kx=3
+  23. Sharpen          kx=3
+  24. Dilate           iter=1 kx=3 ky=3
+  25. combine OR  with mask_pre 
+  26. TopHat           kx=3 ky=3
+  27. Sharpen          kx=3
+  28. BlackHat         kx=3 ky=3
+  29. Open             iter=1 kx=3 ky=3
+  30. combine OR  with mask_pre 
+  31. BlackHat         kx=3 ky=3
+  32. Open             iter=1 kx=3 ky=3
+  33. Dilate           iter=1 kx=3 ky=3
+  34. Sharpen          kx=3
+  35. combine OR  with mask_pre 
+  36. Invert           
+  37. FillHoles        
+  38. Dilate           iter=1 kx=3 ky=3
+  39. Open             iter=1 kx=3 ky=3
+  40. combine OR  with mask_pre 
+  41. TopHat           kx=3 ky=3
+  42. FillHoles        
+  43. Sharpen          kx=3
+  44. Open             iter=1 kx=3 ky=3
+  45. combine OR  with mask_pre 
+  46. TopHat           kx=3 ky=3
+  47. BlackHat         kx=3 ky=3
+  48. MedianBlur       kx=3
+  49. Open             iter=1 kx=3 ky=3
+  50. combine OR  with mask_pre 
+  51. Open             iter=1 kx=3 ky=3
+  52. Thresh_Otsu      
+  53. Gradient         kx=3 ky=3
+  54. Gradient         kx=3 ky=3
+  55. combine OR  with mask_pre 
+  56. Sharpen          kx=3
+  57. Erode            iter=1 kx=3 ky=3
+  58. Erode            iter=1 kx=3 ky=3
+  59. Sharpen          kx=3
+  60. combine OR  with mask_pre 
+
+
+Branch 'maxrgb'  type=rgb  channels=HSVab
+  pre-morph (conditions the image before detect):
+   1. BilateralBlur    kx=5 ky=5
+   2. Normalize        
+   3. Normalize        
+   4. MedianBlur       kx=5
+   5. Normalize        
+   6. GaussBlur        kx=5
+   7. Normalize        
+   8. Sharpen          kx=5
+   9. Sharpen          kx=5
+  10. Sharpen          kx=5
+  11. BilateralBlur    kx=5 ky=5
+  12. MedianBlur       kx=5
+  13. Sharpen          kx=5
+  14. Normalize        
+  15. Sharpen          kx=5
+  16. Gamma            kx=5
+  17. BilateralBlur    kx=5 ky=5
+  18. Sharpen          kx=5
+  19. Gamma            kx=5
+  20. CLAHE            kx=5 ky=5
+  21. HistEq           
+  22. CLAHE            kx=5 ky=5
+  23. Gamma            kx=5
+  24. MedianBlur       kx=5
+  25. CLAHE            kx=5 ky=5
+  26. Gamma            kx=5
+  27. Sharpen          kx=5
+  28. Gamma            kx=5
+  29. Sharpen          kx=5
+  30. Normalize        
+  31. BilateralBlur    kx=5 ky=5
+  32. Sharpen          kx=5
+  33. Normalize        
+  34. GaussBlur        kx=5
+  35. HistEq           
+  36. CLAHE            kx=5 ky=5
+  37. Gamma            kx=5
+  38. MedianBlur       kx=5
+  39. Normalize        
+  40. Normalize        
+  41. HistEq           
+  42. Sharpen          kx=5
+  43. GaussBlur        kx=5
+  44. BilateralBlur    kx=5 ky=5
+  45. MedianBlur       kx=5
+  46. HistEq           
+  47. Sharpen          kx=5
+  48. Normalize        
+  49. HistEq           
+  50. CLAHE            kx=5 ky=5
+  51. HistEq           
+  52. HistEq           
+  53. MedianBlur       kx=5
+  54. BilateralBlur    kx=5 ky=5
+  55. Sharpen          kx=5
+  56. MedianBlur       kx=5
+  57. HistEq           
+  58. CLAHE            kx=5 ky=5
+  59. BilateralBlur    kx=5 ky=5
+  60. Gamma            kx=5
+  pipeline steps (run on the binary mask):
+   1. Close            iter=1 kx=3 ky=3
+   2. Erode            iter=1 kx=3 ky=3
+   3. Open             iter=1 kx=3 ky=3
+   4. Close            iter=1 kx=3 ky=3
+   5. combine OR  with mask_pre 
+   6. GaussBlur        kx=3
+   7. FillHoles        
+   8. TopHat           kx=3 ky=3
+   9. Gradient         kx=3 ky=3
+  10. combine OR  with mask_pre 
+  11. GaussBlur        kx=3
+  12. Open             iter=1 kx=3 ky=3
+  13. Erode            iter=1 kx=3 ky=3
+  14. Erode            iter=1 kx=3 ky=3
+  15. combine OR  with mask_pre 
+  16. BlackHat         kx=3 ky=3
+  17. TopHat           kx=3 ky=3
+  18. Invert           
+  19. TopHat           kx=3 ky=3
+  20. combine OR  with mask_pre 
+  21. Open             iter=1 kx=3 ky=3
+  22. Dilate           iter=1 kx=3 ky=3
+  23. Thresh_Otsu      
+  24. Invert           
+  25. combine OR  with mask_pre 
+  26. MedianBlur       kx=3
+  27. FillHoles        
+  28. Gradient         kx=3 ky=3
+  29. Dilate           iter=1 kx=3 ky=3
+  30. combine OR  with mask_pre 
+  31. FillHoles        
+  32. BlackHat         kx=3 ky=3
+  33. Dilate           iter=1 kx=3 ky=3
+  34. Invert           
+  35. combine OR  with mask_pre 
+  36. GaussBlur        kx=3
+  37. GaussBlur        kx=3
+  38. GaussBlur        kx=3
+  39. Close            iter=1 kx=3 ky=3
+  40. combine OR  with mask_pre 
+  41. BlackHat         kx=3 ky=3
+  42. BlackHat         kx=3 ky=3
+  43. BlackHat         kx=3 ky=3
+  44. BlackHat         kx=3 ky=3
+  45. combine OR  with mask_pre 
+  46. Close            iter=1 kx=3 ky=3
+  47. FillHoles        
+  48. Invert           
+  49. FillHoles        
+  50. combine OR  with mask_pre 
+  51. TopHat           kx=3 ky=3
+  52. MedianBlur       kx=3
+  53. Dilate           iter=1 kx=3 ky=3
+  54. Thresh_Otsu      
+  55. combine OR  with mask_pre 
+  56. Invert           
+  57. Dilate           iter=1 kx=3 ky=3
+  58. Dilate           iter=1 kx=3 ky=3
+  59. Erode            iter=1 kx=3 ky=3
+  60. combine OR  with mask_pre 
+
+
+Branch 'maxir'  type=ir  threshold None..None
+  pre-morph (conditions the image before detect):
+   1. Sharpen          kx=5
+   2. CLAHE            kx=5 ky=5
+   3. CLAHE            kx=5 ky=5
+   4. Sharpen          kx=5
+   5. Gamma            kx=5
+   6. GaussBlur        kx=5
+   7. CLAHE            kx=5 ky=5
+   8. Gamma            kx=5
+   9. BilateralBlur    kx=5 ky=5
+  10. CLAHE            kx=5 ky=5
+  11. GaussBlur        kx=5
+  12. CLAHE            kx=5 ky=5
+  13. HistEq           
+  14. BilateralBlur    kx=5 ky=5
+  15. HistEq           
+  16. HistEq           
+  17. GaussBlur        kx=5
+  18. Sharpen          kx=5
+  19. HistEq           
+  20. Normalize        
+  21. Sharpen          kx=5
+  22. HistEq           
+  23. Normalize        
+  24. Sharpen          kx=5
+  25. BilateralBlur    kx=5 ky=5
+  26. HistEq           
+  27. MedianBlur       kx=5
+  28. Normalize        
+  29. BilateralBlur    kx=5 ky=5
+  30. Normalize        
+  31. Normalize        
+  32. Normalize        
+  33. GaussBlur        kx=5
+  34. CLAHE            kx=5 ky=5
+  35. Gamma            kx=5
+  36. Normalize        
+  37. Normalize        
+  38. HistEq           
+  39. CLAHE            kx=5 ky=5
+  40. Gamma            kx=5
+  41. GaussBlur        kx=5
+  42. Sharpen          kx=5
+  43. Gamma            kx=5
+  44. CLAHE            kx=5 ky=5
+  45. Gamma            kx=5
+  46. Sharpen          kx=5
+  47. GaussBlur        kx=5
+  48. BilateralBlur    kx=5 ky=5
+  49. CLAHE            kx=5 ky=5
+  50. BilateralBlur    kx=5 ky=5
+  51. MedianBlur       kx=5
+  52. CLAHE            kx=5 ky=5
+  53. CLAHE            kx=5 ky=5
+  54. CLAHE            kx=5 ky=5
+  55. Normalize        
+  56. BilateralBlur    kx=5 ky=5
+  57. CLAHE            kx=5 ky=5
+  58. Sharpen          kx=5
+  59. HistEq           
+  60. MedianBlur       kx=5
+  pipeline steps (run on the binary mask):
+   1. MedianBlur       kx=3
+   2. Sharpen          kx=3
+   3. Erode            iter=1 kx=3 ky=3
+   4. TopHat           kx=3 ky=3
+   5. combine OR  with mask_pre 
+   6. MedianBlur       kx=3
+   7. Dilate           iter=1 kx=3 ky=3
+   8. Open             iter=1 kx=3 ky=3
+   9. Sharpen          kx=3
+  10. combine OR  with mask_pre 
+  11. Erode            iter=1 kx=3 ky=3
+  12. Dilate           iter=1 kx=3 ky=3
+  13. FillHoles        
+  14. TopHat           kx=3 ky=3
+  15. combine OR  with mask_pre 
+  16. FillHoles        
+  17. Thresh_Otsu      
+  18. Sharpen          kx=3
+  19. MedianBlur       kx=3
+  20. combine OR  with mask_pre 
+  21. TopHat           kx=3 ky=3
+  22. Gradient         kx=3 ky=3
+  23. Erode            iter=1 kx=3 ky=3
+  24. Thresh_Otsu      
+  25. combine OR  with mask_pre 
+  26. Invert           
+  27. Sharpen          kx=3
+  28. Close            iter=1 kx=3 ky=3
+  29. Close            iter=1 kx=3 ky=3
+  30. combine OR  with mask_pre 
+  31. Dilate           iter=1 kx=3 ky=3
+  32. Thresh_Otsu      
+  33. BlackHat         kx=3 ky=3
+  34. Thresh_Otsu      
+  35. combine OR  with mask_pre 
+  36. FillHoles        
+  37. Thresh_Otsu      
+  38. Close            iter=1 kx=3 ky=3
+  39. Dilate           iter=1 kx=3 ky=3
+  40. combine OR  with mask_pre 
+  41. Close            iter=1 kx=3 ky=3
+  42. BlackHat         kx=3 ky=3
+  43. GaussBlur        kx=3
+  44. Erode            iter=1 kx=3 ky=3
+  45. combine OR  with mask_pre 
+  46. Dilate           iter=1 kx=3 ky=3
+  47. Open             iter=1 kx=3 ky=3
+  48. Close            iter=1 kx=3 ky=3
+  49. Open             iter=1 kx=3 ky=3
+  50. combine OR  with mask_pre 
+  51. GaussBlur        kx=3
+  52. Gradient         kx=3 ky=3
+  53. Thresh_Otsu      
+  54. Erode            iter=1 kx=3 ky=3
+  55. combine OR  with mask_pre 
+  56. MedianBlur       kx=3
+  57. Erode            iter=1 kx=3 ky=3
+  58. FillHoles        
+  59. Gradient         kx=3 ky=3
+  60. combine OR  with mask_pre 
+
+
+Branch 'maxcustom'  type=custom  source=rgb_mask
+  pre-morph (conditions the image before detect):
+   1. Sharpen          kx=5
+   2. GaussBlur        kx=5
+   3. Sharpen          kx=5
+   4. Normalize        
+   5. BilateralBlur    kx=5 ky=5
+   6. MedianBlur       kx=5
+   7. Sharpen          kx=5
+   8. Gamma            kx=5
+   9. BilateralBlur    kx=5 ky=5
+  10. Gamma            kx=5
+  11. HistEq           
+  12. BilateralBlur    kx=5 ky=5
+  13. Gamma            kx=5
+  14. BilateralBlur    kx=5 ky=5
+  15. Gamma            kx=5
+  16. GaussBlur        kx=5
+  17. MedianBlur       kx=5
+  18. Gamma            kx=5
+  19. Sharpen          kx=5
+  20. BilateralBlur    kx=5 ky=5
+  21. MedianBlur       kx=5
+  22. Sharpen          kx=5
+  23. HistEq           
+  24. Sharpen          kx=5
+  25. CLAHE            kx=5 ky=5
+  26. Sharpen          kx=5
+  27. Normalize        
+  28. HistEq           
+  29. Normalize        
+  30. Gamma            kx=5
+  31. BilateralBlur    kx=5 ky=5
+  32. HistEq           
+  33. Gamma            kx=5
+  34. CLAHE            kx=5 ky=5
+  35. GaussBlur        kx=5
+  36. Normalize        
+  37. MedianBlur       kx=5
+  38. HistEq           
+  39. HistEq           
+  40. Sharpen          kx=5
+  41. HistEq           
+  42. Gamma            kx=5
+  43. Sharpen          kx=5
+  44. Gamma            kx=5
+  45. Gamma            kx=5
+  46. MedianBlur       kx=5
+  47. GaussBlur        kx=5
+  48. HistEq           
+  49. Normalize        
+  50. HistEq           
+  51. Normalize        
+  52. Gamma            kx=5
+  53. GaussBlur        kx=5
+  54. Gamma            kx=5
+  55. GaussBlur        kx=5
+  56. Sharpen          kx=5
+  57. Normalize        
+  58. HistEq           
+  59. HistEq           
+  60. HistEq           
+  pipeline steps (run on the binary mask):
+   1. Invert           
+   2. Invert           
+   3. Dilate           iter=1 kx=3 ky=3
+   4. Erode            iter=1 kx=3 ky=3
+   5. combine OR  with mask_pre 
+   6. Open             iter=1 kx=3 ky=3
+   7. Close            iter=1 kx=3 ky=3
+   8. Dilate           iter=1 kx=3 ky=3
+   9. GaussBlur        kx=3
+  10. combine OR  with mask_pre 
+  11. Dilate           iter=1 kx=3 ky=3
+  12. Invert           
+  13. MedianBlur       kx=3
+  14. Thresh_Otsu      
+  15. combine OR  with mask_pre 
+  16. GaussBlur        kx=3
+  17. FillHoles        
+  18. GaussBlur        kx=3
+  19. TopHat           kx=3 ky=3
+  20. combine OR  with mask_pre 
+  21. Open             iter=1 kx=3 ky=3
+  22. FillHoles        
+  23. Thresh_Otsu      
+  24. Invert           
+  25. combine OR  with mask_pre 
+  26. Invert           
+  27. Erode            iter=1 kx=3 ky=3
+  28. Close            iter=1 kx=3 ky=3
+  29. Invert           
+  30. combine OR  with mask_pre 
+  31. Thresh_Otsu      
+  32. GaussBlur        kx=3
+  33. MedianBlur       kx=3
+  34. TopHat           kx=3 ky=3
+  35. combine OR  with mask_pre 
+  36. Dilate           iter=1 kx=3 ky=3
+  37. GaussBlur        kx=3
+  38. Gradient         kx=3 ky=3
+  39. TopHat           kx=3 ky=3
+  40. combine OR  with mask_pre 
+  41. Sharpen          kx=3
+  42. Erode            iter=1 kx=3 ky=3
+  43. Close            iter=1 kx=3 ky=3
+  44. MedianBlur       kx=3
+  45. combine OR  with mask_pre 
+  46. MedianBlur       kx=3
+  47. GaussBlur        kx=3
+  48. Dilate           iter=1 kx=3 ky=3
+  49. Erode            iter=1 kx=3 ky=3
+  50. combine OR  with mask_pre 
+  51. Dilate           iter=1 kx=3 ky=3
+  52. GaussBlur        kx=3
+  53. Erode            iter=1 kx=3 ky=3
+  54. GaussBlur        kx=3
+  55. combine OR  with mask_pre 
+  56. FillHoles        
+  57. Open             iter=1 kx=3 ky=3
+  58. Sharpen          kx=3
+  59. Dilate           iter=1 kx=3 ky=3
+  60. combine OR  with mask_pre 
+
+YOLO: ON   model=drone_t_hook.pt   conf=0.50
+  detect() also returns yolo_mask + yolo_boxes.
+
+Object filter: Min_area = 20 px

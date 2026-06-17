@@ -1,0 +1,48 @@
+{
+  "_about": "16-Jun v2: cable detection only. No bar geometry, no pitch, no arrows. YOLO box used only to suppress T-hook motion noise.",
+
+  "models": {
+    "thook_box": "/home/mannaja/intern_in_MuroranIT/intern_program/models/drone_t_hook.pt",
+    "thook_conf": 0.30
+  },
+
+  "cable": {
+    "config": "analyzer_config.json",
+    "cable_mask_key": "rgb_mask"
+  },
+
+  "motion": {
+    "history": 300,
+    "var_threshold": 40,
+    "graydiff_thr": 16,
+    "flood_frac": 0.45
+  },
+
+  "approach": {
+    "hsv_lo_1": [0,   70, 50],
+    "hsv_hi_1": [14, 255, 255],
+    "hsv_lo_2": [160, 70, 50],
+    "hsv_hi_2": [180, 255, 255],
+    "lab_lo":   [0, 150, 115],
+    "lab_hi":   [255, 255, 180],
+    "a_reddish": 135,
+    "min_area": 10
+  },
+
+  "video": {
+    "default_recording": "20260427_152214",
+    "every": 1,
+    "max_frames": 0,
+    "fps": 30,
+    "snapshot_every": 30
+  },
+
+  "display": {
+    "show_thook_box": true,
+    "color_mask_bgr": [0, 80, 255],
+    "motion_mask_bgr": [0, 165, 255],
+    "mask_alpha": 0.50,
+    "max_w": 1280,
+    "max_h": 720
+  }
+}

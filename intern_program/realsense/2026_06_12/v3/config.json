@@ -1,0 +1,56 @@
+{
+  "_about": "12-Jun v3 (MANUAL, = v1 + a marker toggle). You mark the T-hook bar (Left / M / Right) and the cable-touch points yourself; the program computes the bar's depth + angle and the cable pitch from GEOMETRY ONLY (the 3 marked points + the known physical bar length + the camera intrinsics). New: press 'k' to hide / shrink the L/M/R markers (full -> small point -> hidden) to declutter / see the cable. v4 is the AUTOMATIC twin.",
+
+  "marker_mode": "full",
+  "_marker_mode_help": "How the L/M/R markers are drawn: 'full' (cross+circle+label), 'small' (tiny dot) or 'hidden'. Press 'k' to cycle live.",
+
+  "bar_length_mm": 185.0,
+  "_bar_length_help": "Physical length of the T-hook top crossbar (mm). Every 'actual' number derives from this. Live keys [ and ] nudge it by 5 mm; --bar-length-mm overrides on the command line.",
+
+  "m_pos_frac": 0.5,
+  "_m_pos_frac_help": "WHERE the third point M sits PHYSICALLY along the bar, as a fraction from L (0.0 = at L, 1.0 = at R, 0.5 = the centre). This is the metric position on the real bar, NOT where M lands in the image - M can appear near L or near R in the image because the bar is tilted in 3-D, and that off-centre projection is exactly what recovers the depth + tilt. You MUST tell the program this fraction (3 collinear image points alone can't find 3-D without it). Default 0.5 = mark the centre of the bar. Live keys ',' and '.' nudge it by 0.05; --m-frac overrides. Mark only L and R (no M) -> fronto-parallel (2-D, no tilt) estimate.",
+
+  "intrinsics": {
+    "_comment": "RealSense D435i colour stream at 640x480 (same values V15 / depth_pitch used). If the loaded frame is not 640x480 the program rescales fx/fy by width/640 and recentres cx/cy to the frame centre.",
+    "fx": 615.0,
+    "fy": 615.0,
+    "cx": 320.0,
+    "cy": 240.0
+  },
+
+  "side_panel": {
+    "_comment": "The 'show like 2' side view, built ONLY from the cable points you mark (no auto detection). Each cable mark is plotted along the bar range (0..bar_length_mm) and lifted off the centreline by its PERPENDICULAR distance to the bar line in pixels - above the line = up (warm), below = down (cool). The M tick sits where YOU marked M (not a fixed middle). above/below_band_px clamp the plotted height; strip_h_px is the half-height of the strip.",
+    "above_band_px": 90,
+    "below_band_px": 60,
+    "strip_h_px": 80,
+    "ruler_mm": 20
+  },
+
+  "display": {
+    "_comment": "Fit-to-screen for the interactive window so nothing at the bottom (HUD / side panel) is cut off. The whole canvas is scaled down to fit these caps; clicks still map correctly. LOWER interactive_max_h if your screen is small.",
+    "interactive_max_h": 680,
+    "interactive_max_w": 1400
+  },
+
+  "zoom": {
+    "_comment": "Zoom in on the T-hook so the bar is the keypoint. auto_yolo crops to the YOLO T-hook box (padded by pad_frac) on load; 'f' toggles full frame; +/- adjust; WASD pan. max_display_w/_h cap the focused view size (the whole canvas is then fitted to the screen by 'display').",
+    "auto_yolo": true,
+    "pad_frac": 0.22,
+    "max_display_w": 880,
+    "max_display_h": 400,
+    "default_zoom": 3.0
+  },
+
+  "video": {
+    "default_recording": "20260427_152214",
+    "default_frame": 0,
+    "_comment": "Reads videos/realsense/recordings/<recording>/rgb.mp4 (like v2). 'n'/'b' step forward/back one frame; --frame jumps to a frame index."
+  },
+
+  "yolo": {
+    "_comment": "Only used to auto-zoom to the T-hook (and to auto-place a demo bar in the headless fallback). Measurement is always your manual clicks. Set auto_yolo false or pass --no-yolo to skip it.",
+    "model_path": "/home/mannaja/intern_in_MuroranIT/intern_program/models/drone_t_hook.pt",
+    "conf": 0.25,
+    "class_name": "muroranIT_t-hook"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "timestamp": "2026-05-20T17:54:37.384180",
+  "frame_count": 10,
+  "baseline_distance_meters": 1.518,
+  "depth_units": "millimeters",
+  "frames": [
+    {
+      "index": 1,
+      "rgb_file": "frame_01.jpg",
+      "depth_file": "frame_01_depth.png",
+      "center_distance_meters": 1.485
+    },
+    {
+      "index": 2,
+      "rgb_file": "frame_02.jpg",
+      "depth_file": "frame_02_depth.png",
+      "center_distance_meters": 1.52
+    },
+    {
+      "index": 3,
+      "rgb_file": "frame_03.jpg",
+      "depth_file": "frame_03_depth.png",
+      "center_distance_meters": 1.518
+    },
+    {
+      "index": 4,
+      "rgb_file": "frame_04.jpg",
+      "depth_file": "frame_04_depth.png",
+      "center_distance_meters": 1.514
+    },
+    {
+      "index": 5,
+      "rgb_file": "frame_05.jpg",
+      "depth_file": "frame_05_depth.png",
+      "center_distance_meters": 1.522
+    },
+    {
+      "index": 6,
+      "rgb_file": "frame_06.jpg",
+      "depth_file": "frame_06_depth.png",
+      "center_distance_meters": 1.518
+    },
+    {
+      "index": 7,
+      "rgb_file": "frame_07.jpg",
+      "depth_file": "frame_07_depth.png",
+      "center_distance_meters": 1.522
+    },
+    {
+      "index": 8,
+      "rgb_file": "frame_08.jpg",
+      "depth_file": "frame_08_depth.png",
+      "center_distance_meters": 1.518
+    },
+    {
+      "index": 9,
+      "rgb_file": "frame_09.jpg",
+      "depth_file": "frame_09_depth.png",
+      "center_distance_meters": 1.518
+    },
+    {
+      "index": 10,
+      "rgb_file": "frame_10.jpg",
+      "depth_file": "frame_10_depth.png",
+      "center_distance_meters": 1.518
+    }
+  ]
+}

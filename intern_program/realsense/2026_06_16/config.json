@@ -1,0 +1,65 @@
+{
+  "_about": "16-Jun cable approach analyzer. Combines 05_18 full-frame detection (HSV+LAB+MOG2+frame-diff) with 06_12/v2 YOLO-pose bar + collinear + pitch. No drone model — pose model only. T-hook box suppresses motion noise. Measures cable relative position before touching bar (along-bar & above-bar).",
+
+  "bar_length_mm": 185.0,
+  "m_pos_frac": 0.5,
+
+  "intrinsics": { "fx": 615.0, "fy": 615.0, "cx": 320.0, "cy": 240.0 },
+
+  "pose": {
+    "_comment": "YOLO-pose T-hook keypoint model. 3 keypoints: 0=LEFT 1=RIGHT 2=MIDDLE. ema_alpha: 1.0=no smoothing, 0.0=frozen.",
+    "model_path": "/home/mannaja/intern_in_MuroranIT/intern_program/models/thook_keypoint_v6-2.pt",
+    "conf": 0.25,
+    "kpt_conf": 0.30,
+    "ema_alpha": 0.40
+  },
+
+  "collinear": true,
+
+  "cable": {
+    "_comment": "Inside T-hook cable: Vision Analyzer GUI pipeline. cable_mask_key = 'rgb_mask' / 'combined' / 'up_<branch>'.",
+    "config": "analyzer_config.json",
+    "cable_mask_key": "rgb_mask",
+    "near_band_px": 6,
+    "above_scan_px": 80,
+    "min_run_px": 4,
+    "min_gap_px": 10
+  },
+
+  "motion": {
+    "_comment": "Full-frame cable detection (05_18 style). MOG2 + grayscale frame-diff. T-hook box suppressed from motion mask.",
+    "history": 300,
+    "var_threshold": 40,
+    "graydiff_thr": 16,
+    "flood_frac": 0.45
+  },
+
+  "approach": {
+    "_comment": "Relative cable measurement (before touching bar). Uses only moving pixels (cable AND motion mask). min_moving_px: ignore frames with too few moving cable pixels.",
+    "min_moving_px": 5,
+    "hsv_lo_1": [0,   70, 50],
+    "hsv_hi_1": [14, 255, 255],
+    "hsv_lo_2": [160, 70, 50],
+    "hsv_hi_2": [180, 255, 255],
+    "lab_lo":   [0, 150, 115],
+    "lab_hi":   [255, 255, 180],
+    "a_reddish": 135,
+    "min_area": 10
+  },
+
+  "side_panel": { "above_band_px": 90, "below_band_px": 60, "strip_h_px": 80, "ruler_mm": 20 },
+
+  "zoom": { "pad_frac": 0.22, "max_display_w": 880, "max_display_h": 400 },
+
+  "display": { "interactive_max_h": 720, "interactive_max_w": 1400 },
+
+  "show_desc": true,
+
+  "video": {
+    "default_recording": "20260427_152214",
+    "every": 1,
+    "max_frames": 0,
+    "fps": 30,
+    "snapshot_every": 30
+  }
+}

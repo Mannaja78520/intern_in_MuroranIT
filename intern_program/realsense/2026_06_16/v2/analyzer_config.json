@@ -1,0 +1,41 @@
+{
+  "_comment": "GUI-owned DETECTION config. This is what the vision analyzer (2026_05_26) reads and writes, and what the V2 program uses to build the cable mask (via the exported pipeline lib). Tune the cable detection here - HSV/LAB mode + params, the RGB pipeline (morphology), branches (user_pipelines) and combine. The program reads cable_mask_key from program_config.json to pick which output to use ('rgb_mask' / 'combined' / 'up_<branch>'). No program-only logic lives in this file, so saving from the GUI never breaks the program.",
+  "version": 1,
+  "params": {
+    "H1_low": 0,   "H1_high": 14,
+    "H2_low": 158, "H2_high": 180,
+    "S_min": 50,   "S_max": 255,
+    "V_min": 30,   "V_max": 255,
+    "L_min": 0,    "L_max": 255,
+    "A_min": 140,  "A_max": 255,
+    "B_min": 90,   "B_max": 170,
+    "BG_hist_rgb": 500, "BG_var_rgb": 50,
+    "IR_thresh": 100,
+    "BG_hist_ir": 500, "BG_var_ir": 50,
+    "YOLO_Conf": 30, "YOLO_Box_Scale": 100, "YOLO_Box_Pad": 0,
+    "Min_area": 20
+  },
+  "flags": {
+    "use_bgsub_rgb": false, "use_bgsub_ir": false,
+    "show_boxes": true, "show_overlay": true,
+    "use_yolo": true, "loop_var": false, "use_clahe_ir": false
+  },
+  "ints": {"clahe_ir_clip": 2, "clahe_ir_tile": 8},
+  "strings": {
+    "rgb_detect_mode": "Color (HSV hue)",
+    "ir_cmap": "Gray", "kernel_shape": "Ellipse",
+    "rgb_mask_color": "#00ffff", "ir_mask_color": "#ffff00",
+    "yolo_mask_color": "#ff00ff",
+    "bgsub_rgb_src": "auto", "bgsub_ir_src": "auto",
+    "combine_a": "none", "combine_b": "none", "combine_op": "none",
+    "combine_c1": "red", "combine_c2": "green"
+  },
+  "rgb_pipeline": [], "ir_pipeline": [],
+  "rgb_pre_pipeline": [], "ir_pre_pipeline": [],
+  "user_pipelines": [],
+  "export_yolo": {
+    "enabled": false,
+    "model_path": "/home/mannaja/intern_in_MuroranIT/intern_program/models/drone_t_hook.pt",
+    "conf": 0.30, "box_scale": 1.0, "box_pad": 0
+  }
+}

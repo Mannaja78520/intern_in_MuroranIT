@@ -1,0 +1,82 @@
+{
+  "_about": "3-Jun live_analyzer. Runs INTERACTIVELY by default (you drive it; no auto video export - use --render for that). Detection params come from the 2026_06_01/v2 GUI config (v2_config). 3-Jun: bar finder = 'hybrid' (v2 line ANGLE + depth-trimmed endpoints; see bar._endpoint_comment) - rotation-tolerant + rejects the base/background; a low-pass (bar_lowpass) stops the bar/measurements shaking ('l'); YOLO box grown to yolo_box_scale=110%. Per frame it runs Depth-Anything on the WHOLE frame and shows that depth with the T-hook (from YOLO) outlined. Move the cursor anywhere to measure that pixel's depth / 3-D (shown in 2 types: XYZ and rel-depth-only). Works on any clip; clips without a RealSense depth still get an APPROX metric scale borrowed from a May-20 still (or pass --relative).",
+
+  "v2_config": "../../2026_06_01/v2/analyzer_config.json",
+
+  "anchor": {
+    "_comment": "How to make Depth-Anything metric. own_still: if the recording has calibration/frame_01(+depth), fit disp=a/Z+b from it (accurate). Otherwise borrow_from a May-20 recording's still as an APPROX scale (same camera). --relative on the CLI forces raw relative depth (no mm).",
+    "borrow_from": "20260520_180258"
+  },
+
+  "bar": {
+    "_comment": "Bright-crossbar bar finder (geometry; not in the v2 colour config). length_mm = physical bar length -> mm/px for the pitch. length_tol_pct = measurement tolerance on the bar (so the pitch carries +/- this %).",
+    "length_mm": 185.0,
+    "length_tol_pct": 5.0,
+    "length_is_placeholder": false,
+    "_measure_comment": "When measuring the bar's OWN length/depth, keep only the samples ON the bar: the bar is at a near-constant depth, the background (net/wall behind) is much farther, so we keep the nearest depth band that has >= min_inlier_frac of the samples and drop the rest (no more 'measuring the back'). depth_band_mm = half-width of that on-bar depth band (>= the bar's own depth tilt, << the gap to the background). min_inlier_frac = how much of the line must agree on one depth or the frame is rejected (depth too scattered = not one bar). depth_consistent_mm = spread below which the header calls it 'consistent (on the bar)'.",
+    "depth_band_mm": 200.0,
+    "min_inlier_frac": 0.4,
+    "depth_consistent_mm": 60.0,
+
+    "_endpoint_comment": "bar_method = how the bar's LEFT/RIGHT endpoints are found, cycle live with 'm'. 'hybrid' (default, 3-Jun): take the v2 finder's reliable bar LINE (centre+angle, found in the UPPER box so it ignores the base/pyramid) and TRIM the endpoints along that line by depth (keep the contiguous NEAR-foreground on-bar run; depth dropping to the background marks each end) - fixes v2's habit of running the ends into the background, is rotation-tolerant (a foreshortened bar is just a shorter run) and rejects the base/other objects. 'depth': DA-foreground top-bar finder (top edge per column, top_bar_band_px band, blob at the topmost pixel). 'v2line': the raw v2 Hough line. Each falls back to the next.",
+    "bar_method": "hybrid",
+    "_hybrid_comment": "Hybrid trim params (depth walk along the v2 line). bar_fg_frac = the line centre must be at least this far up the box disparity range to count as on the near bar (else the line missed the bar -> reject, kills 'detect other thing'). bar_depth_band_frac = how far (fraction of the box disparity range) a sample may differ from the bar's depth and still count as on-bar; the ends are where it exceeds this. bar_walk_gap = how many off-bar samples to tolerate before stopping (bridges small holes). bar_min_width_px = reject a trimmed segment shorter than this.",
+    "bar_fg_frac": 0.45,
+    "bar_depth_band_frac": 0.30,
+    "bar_walk_gap": 4,
+    "bar_min_width_px": 12,
+    "top_bar_band_px": 18,
+    "band_frac": 0.45,
+    "bright_v_min": 150,
+    "bright_s_max": 70,
+    "hclose_k": 25,
+    "min_bar_px": 40,
+    "max_bar_angle_deg": 45,
+    "thickness_px": 8,
+    "manual_endpoints": null
+  },
+
+  "frontview": {
+    "_comment": "V2 frontview_wraps pitch method (a crossing = red both above & below the bar; pitch = spacing x mm/px).",
+    "above_band_px": 55,
+    "below_band_px": 95,
+    "col_red_thr_frac": 0.12,
+    "min_crossing_run_px": 3,
+    "max_wraps": 6,
+    "require_enclosure_for_wrap": true
+  },
+
+  "intrinsics": {"fx": 615.0, "fy": 615.0, "cx": 320.0, "cy": 240.0},
+
+  "zoom_default": 1,
+
+  "stabilize_default": false,
+  "_stabilize_note": "Depth-Anything is normalised per frame, so the same point's mm value drifts over time. With stabilize on (CLI --stabilize, or toggle 't' live), each frame's depth is rescaled so the static T-hook region holds a constant depth -> static points stop drifting (the moving cable still moves). Assumes the camera + T-hook don't move.",
+
+  "track_default": true,
+  "_track_note": "A point you click is a POINT OF INTEREST that FOLLOWS its feature: each frame it is re-located by template matching in a local window, so when the spot it sits on moves (the cable, a hook tip) the marker moves with it and its depth / 3-D readout keeps measuring the SAME physical point as it changes over time. Toggle live with 'f'. tracker: template_half_px = half-size of the matched patch; search_radius_px = how far it looks for the patch each frame (bigger = follows faster motion but more likely to jump to a look-alike); match_threshold = minimum normalised-correlation to accept (below it the point HOLDS its last spot and is shown orange/LOST).",
+  "tracker": {"template_half_px": 10, "search_radius_px": 28, "match_threshold": 0.30},
+
+  "yolo_box_scale": 1.1,
+  "_yolo_box_scale_note": "Grow the T-hook YOLO box about its centre by this factor (1.1 = 110%, clamped to the frame) so the T-hook isn't clipped at the box edges; the bar finder + depth all use the grown box.",
+
+  "bar_follow_default": true,
+  "bar_smooth_win": 2,
+  "bar_hold_frames": 8,
+  "_bar_follow_note": "The bar LINE FOLLOWS the bar each frame instead of being a single frozen line: the bar finder runs on a window of +/- bar_smooth_win frames centred on the current frame and the endpoints/angle are MEDIANED, so the line tracks real movement of the bar/camera while the median rejects per-frame jitter. Toggle live with 'h' (HELD = the old frozen static line). bar_smooth_win 0 = raw per-frame (more responsive, jitters); 2-3 = steadier. bar_hold_frames = when the T-hook is NOT seen (no YOLO box), HOLD the last-seen bar for only this many frames, then UNHOLD (stop drawing the bar) - so a brief dropout coasts but a real disappearance clears the bar instead of freezing a stale one. The pitch mm/px scale still uses bar.length_mm over the followed pixel length.",
+
+  "bar_lowpass_on": true,
+  "bar_lowpass": {"ema_alpha": 0.25, "pos_deadband_px": 2.0, "angle_deadband_deg": 1.0, "len_deadband_px": 4.0},
+  "_bar_lowpass_note": "Low-pass (EMA) + dead-band on the drawn bar + its measurements so they stop shaking (ported in spirit from 2026_06_01/v2 BarStabilizer). Applied on top of the per-frame follow/hold. ema_alpha = smoothing (lower = smoother but laggier; 0.25 ~ moderate). *_deadband = the bar centre/angle/half-length only move once the smoothed value drifts past this, so sub-threshold wobble never reaches the screen. Resets on a frame jump (scrub). Toggle live with 'l'.",
+
+
+  "_zoom_note": "Interactive main view starts zoomed this much on the T-hook so the thin cable/bar is easy to pin. Press z to cycle 1/2/4/8x, click the depth overview (right) to pan, 0 to reset pan to the T-hook. The cursor still maps back to true pixels, so depth/3-D are unaffected by zoom.",
+
+
+  "depth": {"colormap_lo_mm": 500, "colormap_hi_mm": 2600, "yolo_every": 1},
+
+  "video": {
+    "_comment": "Only used by --render (export the full annotated video). every = write every Nth frame; max_frames = 0 -> whole clip.",
+    "fps": 30, "every": 1, "max_frames": 0
+  }
+}

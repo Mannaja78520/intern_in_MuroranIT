@@ -44,6 +44,43 @@ intern_program/train_model/**/*.mp4
 intern_program/train_model/**/*.avi
 intern_program/train_model/**/*.png
 intern_program/train_model/**/*.jpg
+intern_program/train_model/**/*.jpeg
+intern_program/train_model/**/*.bmp
+
+# Roboflow dataset folders (images from roboflow — too large)
+intern_program/train_model/**/t-hook*/
+intern_program/train_model/**/muroranit_*/
+intern_program/train_model/**/cable-*/
+intern_program/train_model/**/couple_of_image*/
+
+# YOLO training runs and outputs
+intern_program/train_model/**/runs/
+intern_program/train_model/**/predict/
+intern_program/train_model/**/prelabels/
+
+# Downloaded base YOLO / checkpoint model weights
+intern_program/train_model/**/*.pt
+intern_program/train_model/**/*.pth
+
+# Drone team fly code — large video and zip files
+intern_program/drone_team_fly_code/**/*.mp4
+intern_program/drone_team_fly_code/**/*.MP4
+intern_program/drone_team_fly_code/**/*.avi
+intern_program/drone_team_fly_code/*.zip
+
+# Depth-Anything repo clone, checkpoints, and numpy outputs
+intern_program/realsense/2026_06_01/depth_anything_test/repo/
+intern_program/realsense/2026_06_01/depth_anything_test/checkpoints/
+intern_program/realsense/2026_06_01/depth_anything_test/outputs/
+intern_program/realsense/**/*.npy
+
+# vision_analyzer example/test output images (keep code only)
+intern_program/vision_analyzer/**/*.png
+intern_program/vision_analyzer/**/*.PNG
+intern_program/vision_analyzer/**/*.jpg
+intern_program/vision_analyzer/**/*.jpeg
+intern_program/vision_analyzer/**/*.bmp
+intern_program/vision_analyzer/**/*.npy
 
 # local Claude settings inside the dated folders
 .claude/

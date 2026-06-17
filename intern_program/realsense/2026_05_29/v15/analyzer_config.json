@@ -1,0 +1,19 @@
+{
+  "scale": {
+    "true_bar_length_mm": 120.0,
+    "comment": "Physical length of the horizontal bar visible in the RealSense close-up — the small pickup-element on top of the T-hook post. Used as the scale reference (camera distance = true_bar_mm * fx / observed_bar_px). V15's 1.1 m cross-arm was wrong because YOLO crops to the pickup, not the floor cross."
+  },
+  "zoom": 4,
+  "wrap_state": {"wrap_success_n": 2},
+  "compute": {"yolo_device": "auto"},
+  "ensemble_weights": {
+    "lines": 0.30, "topo": 0.25, "clusters": 0.10,
+    "skel": 0.15, "flow": 0.10, "pitch": 0.10,
+    "comment": "Default weights for the wrap_confidence ensemble. Tune from a labelled CSV (or fit a logistic regression on the per-frame components) to improve."
+  },
+  "rgb_pipeline": [], "ir_pipeline": [],
+  "rgb_pre_pipeline": [], "ir_pre_pipeline": [],
+  "user_pipelines": [],
+  "params": {"H1_low": 0, "H1_high": 14, "H2_low": 158, "H2_high": 180,
+              "S_min": 50, "S_max": 255, "V_min": 30, "V_max": 255}
+}

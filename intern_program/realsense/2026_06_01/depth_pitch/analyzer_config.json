@@ -1,0 +1,69 @@
+{
+  "_about": "1-Jun Folder 1 (depth_pitch). Fuses the RealSense DEPTH stills (calibration/*_depth.png, 16-bit mm, aligned to colour) with the colour DETECTION (YOLO T-hook + red/MOG cable) to measure: the depth of the T-hook + bar, the ACTUAL bar (known length -> mm/px scale), the bar slope, and the ACTUAL cable-wrap PITCH in millimetres.",
+  "intrinsics": {
+    "_comment": "RealSense D435i colour stream, 640x480, depth aligned to colour. Used to back-project depth pixels to 3-D mm. Same values V15 used.",
+    "fx": 615.0,
+    "fy": 615.0,
+    "cx": 320.0,
+    "cy": 240.0
+  },
+  "bar": {
+    "_comment": "PHYSICAL length of the T-hook top crossbar in mm (the bright silver rod the cable drapes over). The whole metric scale (mm/px) and every 'actual' number derives from this -> SET length_mm to your measured value and flip length_is_placeholder to false. band_frac = fraction of the YOLO box height (from the top) to search for the bar. bright_v_min / bright_s_max isolate the silver (bright, low-saturation) rod. hclose_k = horizontal close to bridge the small gap where the green post crosses the bar. manual_endpoints = optional [[xL,yL],[xR,yR]] to override auto-detection per clip (use the point_inspector to read them).",
+    "length_mm": 300.0,
+    "length_is_placeholder": true,
+    "band_frac": 0.45,
+    "bright_v_min": 150,
+    "bright_s_max": 70,
+    "hclose_k": 25,
+    "min_bar_px": 40,
+    "max_bar_angle_deg": 45,
+    "manual_endpoints": null
+  },
+  "yolo": {
+    "model_path": "/home/mannaja/intern_in_MuroranIT/intern_program/models/drone_t_hook.pt",
+    "conf": 0.25,
+    "class_name": "muroranIT_t-hook"
+  },
+  "depth": {
+    "_comment": "fg_slab_mm = depth window (from the nearest valid sample) used to keep the FOREGROUND (the bar/cable) and reject the far background net when reading depth at a point. sample_radius_px = half-window for the median depth read. colormap_lo/hi_mm = depth range for the colourised depth picture.",
+    "fg_slab_mm": 250,
+    "sample_radius_px": 5,
+    "colormap_lo_mm": 500,
+    "colormap_hi_mm": 2600
+  },
+  "cable_color": {
+    "_comment": "Red drone-cable mask (project HSV hue + LAB-a gate, same family as the v2 analyzer). Two hue wedges (red wraps around 0/180). lab_a_min catches dark/desaturated red.",
+    "enabled": true,
+    "H1_low": 0,
+    "H1_high": 14,
+    "H2_low": 158,
+    "H2_high": 180,
+    "S_min": 50,
+    "V_min": 30,
+    "lab_a_min": 140,
+    "min_area": 20
+  },
+  "cable_mog": {
+    "_comment": "Colour-agnostic cable detection: MOG2 background subtraction. The cable is the moving foreground over the static rig. warmup_frames trains the background model before measuring. Combined with the colour mask in the OR-mask used for crossings (set combine='color' to use colour only, 'mog' for MOG only, 'or'/'and' to mix).",
+    "enabled": true,
+    "history": 400,
+    "var_threshold": 28,
+    "warmup_frames": 60,
+    "min_area": 30,
+    "combine": "color"
+  },
+  "pitch": {
+    "_comment": "Cable-wrap pitch = spacing between successive points where the cable crosses OVER the bar, measured ALONG the bar axis and converted to mm with the metric scale (needs >=2 crossings; a single drape gives 1 crossing and no pitch). A crossing column is one where the cable is present BOTH above and below the bar. cross_band_px = how far (px) above/below the bar to look; near_band_px = skip pixels right on the rod. min_gap_px = merge crossings closer than this; min_run_px = ignore crossing runs thinner than this.",
+    "cross_band_px": 22,
+    "near_band_px": 4,
+    "min_gap_px": 10,
+    "min_run_px": 3
+  },
+  "video": {
+    "_comment": "every = process/write every Nth frame (1 = all). snapshot_every = save a panel screenshot every N processed frames into <name>_steps/frames/. max_frames = 0 means no cap.",
+    "every": 1,
+    "snapshot_every": 60,
+    "max_frames": 0,
+    "fps": 30
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "params": {"YOLO_Conf": 25},
+  "compute": {"yolo_device": "auto"},
+  "view_classifier": {
+    "front_yaw_max_deg": 22.0,
+    "side_yaw_min_deg": 68.0
+  },
+  "template_source": "../v15/outputs/*_v15_model.json",
+  "intrinsics_d435i": {
+    "fx": 615.0, "fy": 615.0, "cx": 320.0, "cy": 240.0,
+    "comment": "RealSense D435i factory intrinsics for 640x480 colour"
+  }
+}

@@ -1,0 +1,40 @@
+SETTINGS DETAIL  -  what each stage does
+
+RGB detection mode: Color (HSV hue)  (hue)
+  Hue   H1 0..10   H2 160..180
+  Sat   S 80..255      Val V 40..255
+  LAB   L 0..255  a* 150..255  b* 0..255   (lab / hsv_lab modes)
+
+RGB pipeline
+  pre-morph (conditions the image before detect):
+     (none)
+  pipeline steps (run on the binary mask):
+   1. GaussBlur        kx=3
+   2. Close            iter=1 kx=3 ky=3
+   3. MedianBlur       kx=3
+   4. Gradient         kx=3 ky=3
+   5. Close            iter=1 kx=3 ky=3
+
+IR detection: threshold t=100  (pixels brighter -> white)
+
+IR pipeline
+  pre-morph (conditions the image before detect):
+     (none)
+  pipeline steps (run on the binary mask):
+   1. Gradient         kx=3 ky=3
+   2. Open             iter=1 kx=3 ky=3
+   3. Erode            iter=1 kx=3 ky=3
+   4. Dilate           iter=1 kx=3 ky=3
+
+
+Branch 'demo_branch'  type=rgb  channels=HSV
+  pre-morph (conditions the image before detect):
+     (none)
+  pipeline steps (run on the binary mask):
+   1. Dilate           iter=1 kx=3 ky=3
+   2. Close            iter=1 kx=3 ky=3
+
+YOLO: ON   model=drone_t_hook.pt   conf=0.50
+  detect() also returns yolo_mask + yolo_boxes.
+
+Object filter: Min_area = 20 px

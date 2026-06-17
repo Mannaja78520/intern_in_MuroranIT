@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "params": {
+    "H1_low": 0,
+    "H1_high": 27,
+    "H2_low": 162,
+    "H2_high": 180,
+    "S_min": 99,
+    "S_max": 255,
+    "V_min": 30,
+    "V_max": 255,
+    "L_min": 0,
+    "L_max": 255,
+    "A_min": 140,
+    "A_max": 255,
+    "B_min": 90,
+    "B_max": 170,
+    "BG_hist_rgb": 500,
+    "BG_var_rgb": 50,
+    "IR_thresh": 100,
+    "BG_hist_ir": 500,
+    "BG_var_ir": 50,
+    "YOLO_Conf": 30,
+    "YOLO_Box_Scale": 100,
+    "YOLO_Box_Pad": 0,
+    "Min_area": 20
+  },
+  "flags": {
+    "use_bgsub_rgb": false,
+    "use_bgsub_ir": false,
+    "show_boxes": false,
+    "show_overlay": true,
+    "use_yolo": true,
+    "loop_var": false,
+    "use_clahe_ir": false
+  },
+  "ints": {
+    "clahe_ir_clip": 2,
+    "clahe_ir_tile": 8
+  },
+  "strings": {
+    "rgb_detect_mode": "Color (HSV hue)",
+    "ir_cmap": "Gray",
+    "kernel_shape": "Ellipse",
+    "rgb_mask_color": "#00ffff",
+    "ir_mask_color": "#ffff00",
+    "yolo_mask_color": "#ff00ff",
+    "bgsub_rgb_src": "auto",
+    "bgsub_ir_src": "auto",
+    "combine_a": "none",
+    "combine_b": "none",
+    "combine_op": "none",
+    "combine_c1": "red",
+    "combine_c2": "green"
+  },
+  "rgb_pipeline": [
+    {
+      "en": false,
+      "op": "Close",
+      "n": 1,
+      "dir": "XY",
+      "kx": 3,
+      "ky": 3,
+      "t": 128,
+      "comb_en": false,
+      "comb_op": "AND",
+      "comb_src": "mask_pre",
+      "kshape": "Rect",
+      "yolo": {
+        "yolo_en": false,
+        "yolo_input_kind": "image",
+        "yolo_src": "rgb_raw",
+        "yolo_mask_src": "rgb_mask",
+        "yolo_mode": "box_only",
+        "yolo_box_scale": 100,
+        "yolo_box_pad": 0
+      },
+      "step_kind": "morph"
+    }
+  ],
+  "ir_pipeline": [],
+  "rgb_pre_pipeline": [
+    {
+      "en": false,
+      "op": "GaussBlur",
+      "n": 1,
+      "dir": "XY",
+      "kx": 5,
+      "ky": 5,
+      "t": 128,
+      "comb_en": false,
+      "comb_op": "AND",
+      "comb_src": "mask_pre",
+      "kshape": "Rect",
+      "pm_target": "BGR"
+    }
+  ],
+  "ir_pre_pipeline": [],
+  "user_pipelines": [],
+  "main_rgb_yc": {
+    "use_yolo_crop": false,
+    "yolo_crop_base_view": "auto",
+    "yolo_crop_mode": "focus",
+    "yolo_crop_scale": 100,
+    "yolo_crop_pad": 0,
+    "yolo_crop_zoom": 100,
+    "yolo_crop_paste_back": true,
+    "yolo_crop_input_kind": "rgb",
+    "yolo_crop_yolo_after_pm": false,
+    "yolo_crop_crop_after_pm": false,
+    "yolo_crop_classes": {}
+  },
+  "main_ir_yc": {
+    "use_yolo_crop": false,
+    "yolo_crop_base_view": "auto",
+    "yolo_crop_mode": "focus",
+    "yolo_crop_scale": 100,
+    "yolo_crop_pad": 0,
+    "yolo_crop_zoom": 100,
+    "yolo_crop_paste_back": true,
+    "yolo_crop_input_kind": "ir",
+    "yolo_crop_yolo_after_pm": false,
+    "yolo_crop_crop_after_pm": false,
+    "yolo_crop_classes": {}
+  },
+  "main_rgb_yc2": {
+    "use_yolo_crop": false,
+    "yolo_crop_base_view": "auto",
+    "yolo_crop_mode": "focus",
+    "yolo_crop_scale": 100,
+    "yolo_crop_pad": 0,
+    "yolo_crop_zoom": 100,
+    "yolo_crop_paste_back": true,
+    "yolo_crop_input_kind": "rgb",
+    "yolo_crop_yolo_after_pm": false,
+    "yolo_crop_crop_after_pm": false,
+    "yolo_crop_classes": {}
+  },
+  "main_ir_yc2": {
+    "use_yolo_crop": false,
+    "yolo_crop_base_view": "auto",
+    "yolo_crop_mode": "focus",
+    "yolo_crop_scale": 100,
+    "yolo_crop_pad": 0,
+    "yolo_crop_zoom": 100,
+    "yolo_crop_paste_back": true,
+    "yolo_crop_input_kind": "ir",
+    "yolo_crop_yolo_after_pm": false,
+    "yolo_crop_crop_after_pm": false,
+    "yolo_crop_classes": {}
+  },
+  "export_yolo": {
+    "enabled": true,
+    "model_path": "/home/mannaja/intern_in_MuroranIT/intern_program/models/drone_t_hook.pt",
+    "conf": 0.3
+  }
+}

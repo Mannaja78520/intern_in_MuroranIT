@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-05-20T17:58:50.330299",
+  "sample_count": 10,
+  "samples_meters": [
+    1.05,
+    1.047,
+    1.056,
+    1.049,
+    1.051,
+    1.049,
+    1.051,
+    1.049,
+    1.051,
+    1.053
+  ],
+  "baseline_distance_meters": 1.0505,
+  "calibration_dir": "/home/mannaja/intern_in_MuroranIT/intern_program/realsense/2026_05_20/yolo_dataset/20260520_175849/calibration"
+}
