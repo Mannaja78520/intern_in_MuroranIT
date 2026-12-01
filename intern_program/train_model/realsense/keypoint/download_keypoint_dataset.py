@@ -9,7 +9,7 @@ from roboflow import Roboflow
 API_KEY = "RV66efGRV1dBEXPMeWFX"   # regenerate in Roboflow when done
 
 rf = Roboflow(api_key=API_KEY)
-project = rf.workspace("i-a").project("t-hook_keypointttt")
+project = rf.workspace("i-a").project("t-hook_keypointttt-2")
 
 
 def vnum(v):

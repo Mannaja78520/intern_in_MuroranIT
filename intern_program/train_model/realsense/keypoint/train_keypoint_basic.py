@@ -22,13 +22,13 @@ from ultralytics import YOLO
 
 # --- args -------------------------------------------------------------------
 path_arg = next((a for a in sys.argv[1:] if not a.isdigit()), None)
-epochs = next((int(a) for a in sys.argv[1:] if a.isdigit()), 500)
+epochs = next((int(a) for a in sys.argv[1:] if a.isdigit()), 150)
 
 if path_arg:
     p = Path(path_arg)
     DATA = str(p if p.suffix == ".yaml" else p / "data.yaml")
 else:
-    found = glob.glob("t-hook_keypointttt-*/data.yaml")
+    found = glob.glob("t-hook_keypointttt-2-*/data.yaml")
     if not found:
         sys.exit("No download found. Run download_keypoint_dataset.py first.")
     # newest by version NUMBER (so -10 beats -2, unlike string sort)

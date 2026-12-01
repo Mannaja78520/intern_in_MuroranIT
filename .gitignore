@@ -86,3 +86,7 @@ intern_program/vision_analyzer/**/*.npy
 .claude/
 
 
+
+# pyorbbecsdk clone (separate git repo) and downloaded base pose weights
+OrbbecSDK/python/pyorbbecsdk/
+/yolo*.pt
